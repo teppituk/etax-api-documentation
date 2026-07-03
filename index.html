@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEC eTax API Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="navbar-logo">
+      <img src="assets/images/logo-gec-etax.png" alt="GEC eTax" class="navbar-logo-img">
+    </div>
+    <div class="navbar-divider"></div>
+    <span class="navbar-title">API Documentation</span>
+  </div>
+  <div class="navbar-right">
+    <span class="version-badge">v1.0</span>
+    <a href="#introduction" class="navbar-link">Introduction</a>
+    <a href="#authentication" class="navbar-link">Authentication</a>
+    <a href="#import-api" class="navbar-link">API Reference</a>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-search">
+      <div class="search-input-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="sidebar-search" class="search-input" placeholder="ค้นหา...">
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-title">เริ่มต้นใช้งาน</div>
+        <a href="#introduction" class="nav-item active">
+          <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          ภาพรวม
+        </a>
+        <a href="#authentication" class="nav-item">
+          <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Authentication
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Document Import API</div>
+        <a href="#import-api" class="nav-item">
+          <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Endpoint Overview
+        </a>
+        <div class="nav-sub">
+          <a href="#req-headers" class="nav-item">Request Headers</a>
+          <a href="#req-body" class="nav-item">Request Body</a>
+          <a href="#field-header" class="nav-item">↳ 4. header</a>
+          <a href="#field-seller" class="nav-item">↳ 5. seller</a>
+          <a href="#field-buyer" class="nav-item">↳ 6. buyer</a>
+          <a href="#field-total" class="nav-item">↳ 7. total_items</a>
+          <a href="#field-reference" class="nav-item">↳ 8. reference</a>
+          <a href="#field-cancellation" class="nav-item">↳ 9. cancellation</a>
+          <a href="#field-lineitems" class="nav-item">↳ 10. line_items</a>
+          <a href="#response-body" class="nav-item">Response Body</a>
+          <a href="#status-codes" class="nav-item">HTTP Status Codes</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">ตาราง Reference</div>
+        <a href="#doc-types" class="nav-item">
+          <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Document Types
+        </a>
+        <a href="#purpose-codes" class="nav-item">
+          <svg class="nav-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Purpose Codes
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="section section-hero" data-section="introduction" id="introduction">
+      <div class="hero-badge">
+        <span class="hero-dot"></span>
+        GEC eTax API v1.0
+      </div>
+      <h1 class="hero-title">GEC eTax <span>API</span> Documentation</h1>
+      <p class="hero-desc">
+        เอกสารอ้างอิง REST API สำหรับการนำเข้าเอกสาร e-Tax ไปยังระบบ GEC eTax Platform
+        รองรับเอกสารหลากหลายประเภท ได้แก่ ใบกำกับภาษี ใบเสร็จรับเงิน ใบเพิ่มหนี้ และใบลดหนี้
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Base URL: <strong>https://&lt;host&gt;/import-adapter/v1</strong></span>
+        </div>
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Auth: <strong>X-API-Key Header</strong></span>
+        </div>
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Format: <strong>application/json</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="section" id="intro-detail">
+      <div class="section-header">
+        <div class="section-tag">Overview</div>
+        <h2 class="section-title">ภาพรวม</h2>
+        <p class="section-desc">
+          GEC eTax API เป็น REST API ที่ให้บริการนำส่งข้อมูลเอกสารภาษีอิเล็กทรอนิกส์เข้าสู่ระบบ GEC eTax Platform
+          เพื่อจัดทำ e-Tax Invoice และ e-Receipt ตามมาตรฐานของกรมสรรพากร
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-label">Protocol</div>
+          <div class="info-card-value">HTTPS / REST</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Content-Type</div>
+          <div class="info-card-value font-mono" style="font-size:13px">application/json</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Encoding</div>
+          <div class="info-card-value">UTF-8</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Method</div>
+          <div class="info-card-value">POST</div>
+        </div>
+      </div>
+
+      <div class="note-box success">
+        <div class="note-title">📌 ประเภทเอกสารที่รองรับ</div>
+        <div class="note-content">
+          <ul>
+            <li><strong>TIV</strong> — Invoice (380), Tax Invoice (388), Invoice/Tax Invoice (T02)</li>
+            <li><strong>RCT</strong> — Receipt (T01), Receipt/Tax Invoice (T03)</li>
+            <li><strong>DCN</strong> — Debit Note (80), Credit Note (81)</li>
+            <li><strong>OTH</strong> — Abbreviated Tax Invoice (T05), Cancellation Note (T07)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTHENTICATION -->
+    <div class="section" data-section="authentication" id="authentication">
+      <div class="section-header">
+        <div class="section-tag">Authentication</div>
+        <h2 class="section-title">การยืนยันตัวตน</h2>
+        <p class="section-desc">
+          ทุก request ต้องแนบ API Key ใน HTTP Header <code>X-API-Key</code> ที่ได้รับจาก GEC
+        </p>
+      </div>
+
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr>
+              <th>Header Name</th>
+              <th>Value</th>
+              <th>Required</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="field-name">Content-Type</span></td>
+              <td><code>application/json;charset=UTF-8</code></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td>ระบุรูปแบบ request body</td>
+            </tr>
+            <tr>
+              <td><span class="field-name">X-API-Key</span></td>
+              <td><code>${API_KEY}</code></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td>API Key สำหรับยืนยันตัวตน รับจาก GEC</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block-wrap">
+        <div class="code-block-header">
+          <div class="code-block-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="code-block-lang">cURL Example</span>
+          <button class="copy-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <pre class="code-block bash">curl -X POST "https://&lt;host&gt;/import-adapter/v1/documents/" \
+  -H "Content-Type: application/json;charset=UTF-8" \
+  -H "X-API-Key: YOUR_API_KEY_HERE" \
+  -d '{ ... request body ... }'</pre>
+      </div>
+
+      <div class="note-box">
+        <div class="note-title">⚠️ ข้อควรระวัง</div>
+        <div class="note-content">
+          เก็บ API Key ไว้เป็นความลับ ห้ามนำไปใส่ใน source code หรือ public repository
+          หาก API Key รั่วไหล กรุณาติดต่อ GEC เพื่อออก Key ใหม่ทันที
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORT API OVERVIEW -->
+    <div class="section" data-section="import-api" id="import-api">
+      <div class="section-header">
+        <div class="section-tag">POST</div>
+        <h2 class="section-title">Document Import</h2>
+        <p class="section-desc">สำหรับนำส่งข้อมูลเข้าระบบ GEC-eTax เพื่อจัดทำเอกสาร eTax</p>
+      </div>
+
+      <div class="endpoint-box">
+        <span class="method-badge">POST</span>
+        <span class="endpoint-url">https://&lt;host&gt;/import-adapter/v1/documents/</span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-label">Source (Client)</div>
+          <div class="info-card-value">ระบบของลูกค้า</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Destination (Server)</div>
+          <div class="info-card-value">GEC eTax Platform</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Method</div>
+          <div class="info-card-value">POST</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Response Format</div>
+          <div class="info-card-value">JSON</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REQUEST HEADERS -->
+    <div class="section" data-section="req-headers" id="req-headers">
+      <div class="section-header">
+        <div class="section-tag">Headers</div>
+        <h2 class="section-title">Request Header Parameters</h2>
+      </div>
+
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr>
+              <th>Parameter Name</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="field-name">Content-Type</span></td>
+              <td><code>application/json;charset=UTF-8</code></td>
+            </tr>
+            <tr>
+              <td><span class="field-name">X-API-Key</span></td>
+              <td><code>${API_KEY}</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REQUEST BODY -->
+    <div class="section" data-section="req-body" id="req-body">
+      <div class="section-header">
+        <div class="section-tag">Request Body</div>
+        <h2 class="section-title">Request Body Parameters</h2>
+        <p class="section-desc">
+          ค่า Required จะแตกต่างกันตามประเภทเอกสาร: <strong>TIV</strong> (Invoice/Tax Invoice),
+          <strong>RCT</strong> (Receipt), <strong>DCN</strong> (Debit/Credit Note), <strong>OTH</strong> (อื่นๆ)
+        </p>
+      </div>
+
+      <div class="note-box">
+        <div class="note-title">📝 หมายเหตุ</div>
+        <div class="note-content">
+          <ul>
+            <li>ตรวจสอบ Require field ทุกตัวมีค่าส่งมาครบถ้วย ถ้ามี Require field ที่ไม่มีค่าส่งมาจะไม่สามารถนำเข้าได้</li>
+            <li>Field <code>5.3 tax_id</code> (seller) ค่าที่ส่งต้องเป็นตัวเลข 0-9 จำนวน 13 ตำแหน่งเท่านั้น</li>
+            <li>Field <code>5.6 post_code</code> (seller) ค่าที่ส่งต้องเป็นตัวเลข 0-9 จำนวน 5 ตำแหน่งเท่านั้น</li>
+            <li>Field <code>6.2 tax_id</code> (buyer) ค่าที่ส่งต้องเป็นตัวเลข 0-9 จำนวน 13 ตำแหน่งเท่านั้น</li>
+            <li>Field <code>6.4 post_code</code> (buyer) ค่าที่ส่งต้องเป็นตัวเลข 0-9 จำนวน 5 ตำแหน่งเท่านั้น</li>
+            <li>Field <code>6.7 email</code> ถ้ามีค่าส่งมาจะต้องตรวจสอบรูปแบบ email address ถ้าไม่ถูกต้องจะไม่สามารถนำเข้าได้</li>
+            <li>ถ้า Field 1 <code>file_type</code> เป็น <code>credit_note</code> หรือ <code>debit_note</code> ต้องมีค่า reference field <code>8.1</code>, <code>8.2</code>, <code>8.3</code> ส่งมาด้วย</li>
+            <li>ถ้าต้องการยกเลิกเอกสารก่อนหน้าต้องส่งค่าใน cancellation fields <code>9.1</code>–<code>9.4</code> มาด้วย</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Root Level Fields -->
+      <h3 class="mt-24 mb-8" style="font-size:15px;font-weight:700;color:var(--primary)">Root Level Fields</h3>
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Field Name</th>
+              <th>Data Type</th>
+              <th>Max Len</th>
+              <th>TIV</th>
+              <th>RCT</th>
+              <th>DCN</th>
+              <th>OTH</th>
+              <th>Description</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-no">1</td>
+              <td><span class="field-name">file_type</span></td>
+              <td><span class="data-type type-string">String</span></td>
+              <td class="max-len">255</td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td>ประเภทของเอกสาร เช่น T01, T02, T03, T05, 80, 81, 380, 388, T07</td>
+              <td><span class="example-val">T03</span></td>
+            </tr>
+            <tr>
+              <td class="field-no">2</td>
+              <td><span class="field-name">branch_code</span></td>
+              <td><span class="data-type type-string">String</span></td>
+              <td class="max-len">5</td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td>รหัสสาขาผู้ขาย</td>
+              <td><span class="example-val">00000</span></td>
+            </tr>
+            <tr>
+              <td class="field-no">3</td>
+              <td><span class="field-name">branch_name</span></td>
+              <td><span class="data-type type-string">String</span></td>
+              <td class="max-len">255</td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td><span class="req-badge req-y">Y</span></td>
+              <td>ชื่อสาขาผู้ขาย</td>
+              <td><span class="example-val">สำนักงานใหญ่</span></td>
+            </tr>
+            <tr class="group-row">
+              <td colspan="10">4. header — ข้อมูลเอกสาร (Object) &nbsp;<a href="#field-header" style="color:var(--primary);font-size:11px;font-weight:400">ดูรายละเอียด →</a></td>
+            </tr>
+            <tr class="group-row">
+              <td colspan="10">5. seller — ข้อมูลผู้ขาย (Object) &nbsp;<a href="#field-seller" style="color:var(--primary);font-size:11px;font-weight:400">ดูรายละเอียด →</a></td>
+            </tr>
+            <tr class="group-row">
+              <td colspan="10">6. buyer — ข้อมูลผู้ซื้อ (Object) &nbsp;<a href="#field-buyer" style="color:var(--primary);font-size:11px;font-weight:400">ดูรายละเอียด →</a></td>
+            </tr>
+            <tr class="group-row">
+              <td colspan="10">7. total_items — ข้อมูลสรุปยอดรวม (Object) &nbsp;<a href="#field-total" style="color:var(--primary);font-size:11px;font-weight:400">ดูรายละเอียด →</a></td>
+            </tr>
+            <tr class="group-row">
+              <td colspan="10">8. reference — ข้อมูลเอกสารอ้างอิง (Object) &nbsp;<a href="#field-reference" style="color:var(--primary);font-size:11px;font-weight:400">ดูรายละเอียด →</a></td>
+            </tr>
+            <tr class="group-row">
+              <td colspan="10">9. cancellation — การอ้างอิงเอกสารที่ต้องการยกเลิก (Object) &nbsp;<a href="#field-cancellation" style="color:var(--primary);font-size:11px;font-weight:400">ดูรายละเอียด →</a></td>
+            </tr>
+            <tr class="group-row">
+              <td colspan="10">10. line_items — ข้อมูลรายการสินค้า (Array) &nbsp;<a href="#field-lineitems" style="color:var(--primary);font-size:11px;font-weight:400">ดูรายละเอียด →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FIELD: header -->
+    <div class="section" data-section="field-header" id="field-header">
+      <div class="section-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-item">Request Body</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">4. header</span>
+        </div>
+        <div class="section-tag">Object</div>
+        <h2 class="section-title"><code>header</code> — ข้อมูลเอกสาร</h2>
+      </div>
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr><th>No</th><th>Field Name</th><th>Type</th><th>Max Len</th><th>TIV</th><th>RCT</th><th>DCN</th><th>OTH</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-no">4.1</td><td><span class="field-name">invoice_number</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">35</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>เลขที่ใบกำกับภาษี</td><td><span class="example-val">SI220133497-4</span></td></tr>
+            <tr><td class="field-no">4.2</td><td><span class="field-name">document_date</span></td><td><span class="data-type type-datetime">Datetime</span></td><td class="max-len">—</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>วันที่ออกเอกสาร (yyyy-mm-ddTHH:mm:ss)</td><td><span class="example-val">2023-12-11T00:00:00</span></td></tr>
+            <tr><td class="field-no">4.3</td><td><span class="field-name">create_date</span></td><td><span class="data-type type-datetime">Datetime</span></td><td class="max-len">—</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>วันที่สร้างเอกสาร (yyyy-mm-ddTHH:mm:ss)</td><td><span class="example-val">2023-12-11T00:00:00</span></td></tr>
+            <tr><td class="field-no">4.4</td><td><span class="field-name">due_date</span></td><td><span class="data-type type-datetime">Datetime</span></td><td class="max-len">—</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>วันที่ครบกำหนดชำระ (yyyy-mm-ddTHH:mm:ss)</td><td><span class="example-val">2023-12-11T00:00:00</span></td></tr>
+            <tr><td class="field-no">4.5</td><td><span class="field-name">delivery_date</span></td><td><span class="data-type type-datetime">Datetime</span></td><td class="max-len">—</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>วันที่ส่งสินค้า (yyyy-mm-ddTHH:mm:ss)</td><td><span class="example-val">2023-12-11T00:00:00</span></td></tr>
+            <tr><td class="field-no">4.6</td><td><span class="field-name">payment_term</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รายละเอียดเงื่อนไขการชำระเงิน</td><td>—</td></tr>
+            <tr><td class="field-no">4.7</td><td><span class="field-name">payment_term_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">5</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รหัสเงื่อนไขการชำระเงิน</td><td>—</td></tr>
+            <tr><td class="field-no">4.8</td><td><span class="field-name">include_note_subject</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>หัวข้อ (ข้อความเพิ่มเติม)</td><td>—</td></tr>
+            <tr><td class="field-no">4.9</td><td><span class="field-name">include_note_content</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รวมเนื้อหาบันทึกย่อ</td><td>—</td></tr>
+            <tr><td class="field-no">4.10</td><td><span class="field-name">purpose</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>เหตุผลที่ออกเอกสาร</td><td>—</td></tr>
+            <tr><td class="field-no">4.11</td><td><span class="field-name">purpose_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">—</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>รหัสสาเหตุออกเอกสาร (ดู <a href="#purpose-codes" style="color:var(--primary)">Purpose Codes</a>)</td><td><span class="example-val">CDNS99</span></td></tr>
+            <tr><td class="field-no">4.12</td><td><span class="field-name">abb_no</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">35</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>อ้างอิงเลขที่ใบกำกับภาษีแบบย่อ (กรณีร้านค้าปลีก)</td><td>—</td></tr>
+            <tr><td class="field-no">4.13</td><td><span class="field-name">abb_date</span></td><td><span class="data-type type-datetime">Datetime</span></td><td class="max-len">—</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>วันที่ของใบกำกับภาษีอย่างย่อ</td><td><span class="example-val">2023-12-11T00:00:00</span></td></tr>
+            <tr><td class="field-no">4.14</td><td><span class="field-name">pos_id</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รหัส POS (ช่องทางการขายแบบ POS)</td><td>—</td></tr>
+            <tr><td class="field-no">4.15</td><td><span class="field-name">po_no</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">20</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>เลขที่เอกสาร PO</td><td><span class="example-val">PO-P0000190</span></td></tr>
+            <tr><td class="field-no">4.16</td><td><span class="field-name">sale_order</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">20</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>เลขยืนยันคำสั่งซื้อ</td><td><span class="example-val">SO-S0000123</span></td></tr>
+            <tr><td class="field-no">4.17</td><td><span class="field-name">project_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">20</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>ใช้ระบุว่าเอกสารมาจากสาขาไหน ถ้ามีสาขาเดียวให้ระบุ 00000</td><td><span class="example-val">00000</span></td></tr>
+            <tr><td class="field-no">4.18</td><td><span class="field-name">salesman_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">100</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รหัสพนักงานขาย</td><td><span class="example-val">640306</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FIELD: seller -->
+    <div class="section" data-section="field-seller" id="field-seller">
+      <div class="section-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-item">Request Body</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">5. seller</span>
+        </div>
+        <div class="section-tag">Object</div>
+        <h2 class="section-title"><code>seller</code> — ข้อมูลผู้ขาย</h2>
+      </div>
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr><th>No</th><th>Field Name</th><th>Type</th><th>Max Len</th><th>TIV</th><th>RCT</th><th>DCN</th><th>OTH</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-no">5.1</td><td><span class="field-name">name_th</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>ชื่อผู้ขายภาษาไทย</td><td><span class="example-val">บริษัท เจเนอรัล อิเลคทรอนิค...</span></td></tr>
+            <tr><td class="field-no">5.2</td><td><span class="field-name">name_en</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-y">Y</span></td><td>ชื่อผู้ขายภาษาอังกฤษ</td><td><span class="example-val">GENERAL ELECTRONIC COMMERCE...</span></td></tr>
+            <tr><td class="field-no">5.3</td><td><span class="field-name">tax_id</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">18</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>เลขประจำตัวผู้เสียภาษี (ตัวเลข 13 หลัก)</td><td><span class="example-val">0105542083471</span></td></tr>
+            <tr><td class="field-no">5.4</td><td><span class="field-name">address_th</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>ที่อยู่ผู้ขายภาษาไทย</td><td>—</td></tr>
+            <tr><td class="field-no">5.5</td><td><span class="field-name">address_en</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>ที่อยู่ผู้ขายภาษาอังกฤษ</td><td>—</td></tr>
+            <tr><td class="field-no">5.6</td><td><span class="field-name">post_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">5</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>รหัสไปรษณีย์ผู้ขาย (ตัวเลข 5 หลัก)</td><td><span class="example-val">10330</span></td></tr>
+            <tr><td class="field-no">5.7</td><td><span class="field-name">phone_number</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>หมายเลขโทรศัพท์</td><td><span class="example-val">020000000</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FIELD: buyer -->
+    <div class="section" data-section="field-buyer" id="field-buyer">
+      <div class="section-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-item">Request Body</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">6. buyer</span>
+        </div>
+        <div class="section-tag">Object</div>
+        <h2 class="section-title"><code>buyer</code> — ข้อมูลผู้ซื้อ</h2>
+      </div>
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr><th>No</th><th>Field Name</th><th>Type</th><th>Max Len</th><th>TIV</th><th>RCT</th><th>DCN</th><th>OTH</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-no">6.1</td><td><span class="field-name">name</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>ชื่อผู้ซื้อ</td><td>—</td></tr>
+            <tr><td class="field-no">6.2</td><td><span class="field-name">tax_id</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">18</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>หมายเลขประจำตัวผู้เสียภาษีของผู้ซื้อ (13 หลัก)</td><td>—</td></tr>
+            <tr><td class="field-no">6.3</td><td><span class="field-name">address</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>ที่อยู่ผู้ซื้อ</td><td>—</td></tr>
+            <tr><td class="field-no">6.4</td><td><span class="field-name">post_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">5</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>รหัสไปรษณีย์ผู้ซื้อ (ตัวเลข 5 หลัก)</td><td><span class="example-val">10200</span></td></tr>
+            <tr><td class="field-no">6.5</td><td><span class="field-name">branch_name</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>ชื่อสาขาผู้ซื้อ จำเป็นสำหรับนิติบุคคล</td><td><span class="example-val">สำนักงานใหญ่</span></td></tr>
+            <tr><td class="field-no">6.6</td><td><span class="field-name">branch_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">5</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รหัสสาขาผู้ซื้อ (ถ้ามีค่า = buyer เป็นนิติบุคคล)</td><td><span class="example-val">00000</span></td></tr>
+            <tr><td class="field-no">6.7</td><td><span class="field-name">email_to</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>อีเมลผู้ซื้อ (ต้องเป็นรูปแบบ email address ที่ถูกต้อง)</td><td>—</td></tr>
+            <tr><td class="field-no">6.8</td><td><span class="field-name">email_cc</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>อีเมล CC</td><td>—</td></tr>
+            <tr><td class="field-no">6.9</td><td><span class="field-name">country_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">5</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>รหัสประเทศผู้ซื้อ</td><td><span class="example-val">TH</span></td></tr>
+            <tr><td class="field-no">6.10</td><td><span class="field-name">buyer_type</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">4</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>ประเภทผู้ซื้อ: <code>TXID</code>=นิติบุคคล, <code>NIND</code>=บุคคลธรรมดา, <code>CCPT</code>=บุคคลต่างประเทศ, <code>OTH</code>=อื่นๆ</td><td><span class="example-val">TXID</span></td></tr>
+            <tr><td class="field-no">6.11</td><td><span class="field-name">buyer_code</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">10</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รหัสผู้ซื้อ</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FIELD: total_items -->
+    <div class="section" data-section="field-total" id="field-total">
+      <div class="section-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-item">Request Body</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">7. total_items</span>
+        </div>
+        <div class="section-tag">Object</div>
+        <h2 class="section-title"><code>total_items</code> — ข้อมูลสรุปยอดรวม</h2>
+      </div>
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr><th>No</th><th>Field Name</th><th>Type</th><th>Max Len</th><th>TIV</th><th>RCT</th><th>DCN</th><th>OTH</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-no">7.1</td><td><span class="field-name">line_total_amount</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>ยอดรวมก่อนส่วนลด (Line Total)</td><td><span class="example-val">193.00</span></td></tr>
+            <tr><td class="field-no">7.2</td><td><span class="field-name">discount_or_charge</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>ส่วนลด / ค่าธรรมเนียม</td><td><span class="example-val">63.00</span></td></tr>
+            <tr><td class="field-no">7.3</td><td><span class="field-name">discount_or_charge_reason</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>สาเหตุส่วนลดท้ายบิล</td><td>—</td></tr>
+            <tr><td class="field-no">7.4</td><td><span class="field-name">vat_basis_amount</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>จำนวนเงินรวมหลังหักส่วนลด (ไม่รวม VAT)</td><td><span class="example-val">130.00</span></td></tr>
+            <tr><td class="field-no">7.5</td><td><span class="field-name">percent_vat</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">5</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>เปอร์เซ็นต์ภาษีมูลค่าเพิ่ม</td><td><span class="example-val">7.00</span></td></tr>
+            <tr><td class="field-no">7.6</td><td><span class="field-name">vat_amount</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>จำนวนภาษีมูลค่าเพิ่มรายการนี้</td><td><span class="example-val">9.10</span></td></tr>
+            <tr><td class="field-no">7.7</td><td><span class="field-name">total_payment</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>ยอดชำระสุทธิ (Net Total)</td><td><span class="example-val">139.10</span></td></tr>
+            <tr><td class="field-no">7.8</td><td><span class="field-name">original_amount_before_vat</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>จำนวนเงินเดิมก่อน VAT</td><td>—</td></tr>
+            <tr><td class="field-no">7.9</td><td><span class="field-name">correct_amount</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">15</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>มูลค่าที่ถูกต้อง (Correct Amount)</td><td>—</td></tr>
+            <tr><td class="field-no">7.10</td><td><span class="field-name">difference_amount</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">15</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>ยอดเงินส่วนต่าง</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FIELD: reference -->
+    <div class="section" data-section="field-reference" id="field-reference">
+      <div class="section-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-item">Request Body</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">8. reference</span>
+        </div>
+        <div class="section-tag">Object</div>
+        <h2 class="section-title"><code>reference</code> — ข้อมูลเอกสารอ้างอิง</h2>
+        <p class="section-desc">จำเป็นสำหรับเอกสาร DCN (Debit Note / Credit Note) เท่านั้น</p>
+      </div>
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr><th>No</th><th>Field Name</th><th>Type</th><th>Max Len</th><th>TIV</th><th>RCT</th><th>DCN</th><th>OTH</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-no">8.1</td><td><span class="field-name">reference_document_no</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">35</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>เลขที่เอกสารอ้างอิง</td><td>—</td></tr>
+            <tr><td class="field-no">8.2</td><td><span class="field-name">document_type</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>ประเภทของการอ้างอิงเอกสาร: T03=ใบกำกับภาษีเต็มรูปแบบ, 81=ใบลดหนี้, 80=ใบเพิ่มหนี้</td><td><span class="example-val">T03</span></td></tr>
+            <tr><td class="field-no">8.3</td><td><span class="field-name">document_date</span></td><td><span class="data-type type-date">Date</span></td><td class="max-len">—</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-n">N</span></td><td>วันที่ออกเอกสารอ้างอิง (yyyy-mm-ddTHH:mm:ss)</td><td><span class="example-val">2023-12-11T00:00:00</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FIELD: cancellation -->
+    <div class="section" data-section="field-cancellation" id="field-cancellation">
+      <div class="section-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-item">Request Body</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">9. cancellation</span>
+        </div>
+        <div class="section-tag">Object</div>
+        <h2 class="section-title"><code>cancellation</code> — การอ้างอิงเอกสารที่ต้องการยกเลิก</h2>
+        <p class="section-desc">ใช้เมื่อต้องการยกเลิกเอกสารก่อนหน้า</p>
+      </div>
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr><th>No</th><th>Field Name</th><th>Type</th><th>Max Len</th><th>TIV</th><th>RCT</th><th>DCN</th><th>OTH</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-no">9.1</td><td><span class="field-name">cancellation_document_no</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">35</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>เลขที่เอกสารอ้างอิงที่ต้องการยกเลิก</td><td>—</td></tr>
+            <tr><td class="field-no">9.2</td><td><span class="field-name">document_type</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>ประเภทของเอกสารอ้างอิงที่ต้องการยกเลิก: T03, 81, 80</td><td><span class="example-val">T03</span></td></tr>
+            <tr><td class="field-no">9.3</td><td><span class="field-name">document_date</span></td><td><span class="data-type type-date">Date</span></td><td class="max-len">—</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>วันที่เอกสารอ้างอิงที่ต้องการยกเลิก (yyyy-mm-ddTHH:mm:ss)</td><td><span class="example-val">2023-12-11T00:00:00</span></td></tr>
+            <tr><td class="field-no">9.4</td><td><span class="field-name">reason</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>เหตุผลที่ต้องการยกเลิก</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FIELD: line_items -->
+    <div class="section" data-section="field-lineitems" id="field-lineitems">
+      <div class="section-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-item">Request Body</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">10. line_items</span>
+        </div>
+        <div class="section-tag">Array of Objects</div>
+        <h2 class="section-title"><code>line_items</code> — ข้อมูลรายการสินค้า</h2>
+        <p class="section-desc">รายการสินค้าแต่ละรายการ ส่งเป็น Array ของ Object</p>
+      </div>
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr><th>No</th><th>Field Name</th><th>Type</th><th>Max Len</th><th>TIV</th><th>RCT</th><th>DCN</th><th>OTH</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-no">10.1</td><td><span class="field-name">item_number</span></td><td><span class="data-type type-integer">Integer</span></td><td class="max-len">2</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>เลขรายการ</td><td><span class="example-val">1</span></td></tr>
+            <tr><td class="field-no">10.2</td><td><span class="field-name">product_name</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>ชื่อสินค้า</td><td><span class="example-val">ปากกา Uni 2 mm.</span></td></tr>
+            <tr><td class="field-no">10.3</td><td><span class="field-name">product_detail</span></td><td><span class="data-type type-text">Text</span></td><td class="max-len">—</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รายละเอียดสินค้า (สำหรับแสดงใน PDF เพิ่มเติม)</td><td>—</td></tr>
+            <tr><td class="field-no">10.4</td><td><span class="field-name">product_id</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">70</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>รหัสสินค้า</td><td><span class="example-val">237080</span></td></tr>
+            <tr><td class="field-no">10.5</td><td><span class="field-name">product_id_internal</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>รหัสสินค้าจากระบบหลังบ้าน (กรณีความยาวเกิน)</td><td>—</td></tr>
+            <tr><td class="field-no">10.6</td><td><span class="field-name">quantity</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>จำนวนสินค้า</td><td><span class="example-val">1.0</span></td></tr>
+            <tr><td class="field-no">10.7</td><td><span class="field-name">unit</span></td><td><span class="data-type type-string">String</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>หน่วยสินค้า</td><td><span class="example-val">กระบอก</span></td></tr>
+            <tr><td class="field-no">10.8</td><td><span class="field-name">unit_price</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>ราคาต่อหน่วย (ไม่รวม VAT)</td><td><span class="example-val">193.0</span></td></tr>
+            <tr><td class="field-no">10.9</td><td><span class="field-name">discount</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>ส่วนลด</td><td><span class="example-val">0.0</span></td></tr>
+            <tr><td class="field-no">10.10</td><td><span class="field-name">discount_reason</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">255</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>สาเหตุสำหรับส่วนลด</td><td>—</td></tr>
+            <tr><td class="field-no">10.11</td><td><span class="field-name">percent_vat</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">5</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>เปอร์เซ็นต์ภาษีมูลค่าเพิ่ม</td><td><span class="example-val">7.00</span></td></tr>
+            <tr><td class="field-no">10.12</td><td><span class="field-name">vat_amount</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>จำนวนภาษีมูลค่าเพิ่ม</td><td><span class="example-val">13.51</span></td></tr>
+            <tr><td class="field-no">10.13</td><td><span class="field-name">net_line_exclude_vat</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>ยอดสุทธิ (ไม่รวม VAT)</td><td><span class="example-val">193.0</span></td></tr>
+            <tr><td class="field-no">10.14</td><td><span class="field-name">total_payment</span></td><td><span class="data-type type-decimal">Decimal</span></td><td class="max-len">15</td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td><span class="req-badge req-y">Y</span></td><td>การชำระเงินทั้งหมด</td><td><span class="example-val">206.51</span></td></tr>
+            <tr><td class="field-no">10.15</td><td><span class="field-name">wht_indicator</span></td><td><span class="data-type type-boolean">Boolean</span></td><td class="max-len">5</td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td><span class="req-badge req-n">N</span></td><td>ตัวบอกสินค้าถูกหักภาษี ณ ที่จ่าย (true=หัก, false=ไม่หัก)</td><td><span class="example-val">false</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REQUEST EXAMPLE -->
+    <div class="section" id="req-example">
+      <div class="section-header">
+        <div class="section-tag">Example</div>
+        <h2 class="section-title">ตัวอย่าง Request Body</h2>
+        <p class="section-desc">ตัวอย่าง JSON ครบทุกประเภทเอกสาร — เลือก Group แล้วเลือกประเภทย่อย</p>
+      </div>
+
+      <div class="doc-example-container">
+        <!-- Category Selector -->
+        <div class="cat-tabs">
+          <button class="cat-btn active" data-cat="tiv">
+            <span class="cat-btn-code">TIV</span> Invoice / Tax Invoice
+          </button>
+          <button class="cat-btn" data-cat="rct">
+            <span class="cat-btn-code">RCT</span> Receipt
+          </button>
+          <button class="cat-btn" data-cat="dcn">
+            <span class="cat-btn-code">DCN</span> Debit / Credit Note
+          </button>
+          <button class="cat-btn" data-cat="oth">
+            <span class="cat-btn-code">OTH</span> Other
+          </button>
+        </div>
+
+        <!-- ===== TIV GROUP ===== -->
+        <div class="doc-type-panel active" data-panel="tiv">
+          <div class="tab-container">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="tiv-380">380 ใบแจ้งหนี้</button>
+              <button class="tab-btn" data-tab="tiv-388">388 ใบกำกับภาษี</button>
+              <button class="tab-btn" data-tab="tiv-t02">T02 ใบแจ้งหนี้/ใบกำกับภาษี</button>
+              <button class="tab-btn" data-tab="tiv-t04">T04 ใบส่งของ/ใบกำกับภาษี</button>
+            </div>
+
+            <!-- 380 Invoice -->
+            <div class="tab-content active" data-tab-content="tiv-380">
+              <div class="example-desc"><strong>380</strong> ใบแจ้งหนี้ — Invoice — ต้องการ <code>due_date</code> และข้อมูล buyer ครบถ้วน</div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "380",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "IV-2023-0001",
+    "document_date": "2023-12-11T00:00:00",
+    "create_date": "2023-12-11T00:00:00",
+    "due_date": "2023-12-31T00:00:00",
+    "project_code": "00000",
+    "po_no": "PO-P0000190",
+    "sale_order": "SO-S0000123"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "บริษัท ลูกค้า จำกัด",
+    "tax_id": "0105562000001",
+    "address": "123 ถนนสุขุมวิท แขวงคลองเตย เขตวัฒนา กรุงเทพฯ",
+    "post_code": "10110",
+    "branch_name": "สำนักงานใหญ่",
+    "branch_code": "00000",
+    "email_to": "buyer@example.com",
+    "country_code": "TH",
+    "buyer_type": "TXID"
+  },
+  "total_items": {
+    "line_total_amount": 5000.00,
+    "vat_basis_amount": 5000.00,
+    "percent_vat": 7.00,
+    "vat_amount": 350.00,
+    "total_payment": 5350.00
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "ค่าบริการออกแบบซอฟต์แวร์",
+      "product_id": "SRV-DESIGN-001",
+      "quantity": 1.0,
+      "unit": "งาน",
+      "unit_price": 5000.00,
+      "discount": 0.00,
+      "percent_vat": 7.00,
+      "vat_amount": 350.00,
+      "net_line_exclude_vat": 5000.00,
+      "total_payment": 5350.00,
+      "wht_indicator": false
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+
+            <!-- 388 Tax Invoice -->
+            <div class="tab-content" data-tab-content="tiv-388">
+              <div class="example-desc"><strong>388</strong> ใบกำกับภาษี — Tax Invoice — ต้องการ <code>due_date</code> และข้อมูล buyer ครบถ้วน</div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "388",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "TX-2023-0001",
+    "document_date": "2023-12-11T00:00:00",
+    "create_date": "2023-12-11T00:00:00",
+    "due_date": "2023-12-31T00:00:00",
+    "project_code": "00000",
+    "po_no": "PO-P0000191",
+    "sale_order": "SO-S0000124"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "บริษัท ลูกค้า จำกัด",
+    "tax_id": "0105562000001",
+    "address": "123 ถนนสุขุมวิท แขวงคลองเตย เขตวัฒนา กรุงเทพฯ",
+    "post_code": "10110",
+    "branch_name": "สำนักงานใหญ่",
+    "branch_code": "00000",
+    "email_to": "buyer@example.com",
+    "country_code": "TH",
+    "buyer_type": "TXID"
+  },
+  "total_items": {
+    "line_total_amount": 10000.00,
+    "vat_basis_amount": 10000.00,
+    "percent_vat": 7.00,
+    "vat_amount": 700.00,
+    "total_payment": 10700.00
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "ค่าพัฒนาระบบ ERP",
+      "product_id": "SRV-ERP-001",
+      "quantity": 1.0,
+      "unit": "ชุด",
+      "unit_price": 10000.00,
+      "discount": 0.00,
+      "percent_vat": 7.00,
+      "vat_amount": 700.00,
+      "net_line_exclude_vat": 10000.00,
+      "total_payment": 10700.00,
+      "wht_indicator": false
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+
+            <!-- T02 Invoice/Tax Invoice -->
+            <div class="tab-content" data-tab-content="tiv-t02">
+              <div class="example-desc"><strong>T02</strong> ใบแจ้งหนี้/ใบกำกับภาษี — ต้องการ <code>due_date</code> และข้อมูล buyer ครบถ้วน</div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "T02",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "IVT-2023-0001",
+    "document_date": "2023-12-11T00:00:00",
+    "create_date": "2023-12-11T00:00:00",
+    "due_date": "2023-12-31T00:00:00",
+    "project_code": "00000",
+    "po_no": "PO-P0000192",
+    "sale_order": "SO-S0000125"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "บริษัท ลูกค้า จำกัด",
+    "tax_id": "0105562000001",
+    "address": "123 ถนนสุขุมวิท แขวงคลองเตย เขตวัฒนา กรุงเทพฯ",
+    "post_code": "10110",
+    "branch_name": "สำนักงานใหญ่",
+    "branch_code": "00000",
+    "email_to": "buyer@example.com",
+    "country_code": "TH",
+    "buyer_type": "TXID"
+  },
+  "total_items": {
+    "line_total_amount": 7500.00,
+    "vat_basis_amount": 7500.00,
+    "percent_vat": 7.00,
+    "vat_amount": 525.00,
+    "total_payment": 8025.00
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "สินค้า A",
+      "product_id": "PRD-A-001",
+      "quantity": 3.0,
+      "unit": "ชิ้น",
+      "unit_price": 2500.00,
+      "discount": 0.00,
+      "percent_vat": 7.00,
+      "vat_amount": 525.00,
+      "net_line_exclude_vat": 7500.00,
+      "total_payment": 8025.00,
+      "wht_indicator": false
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+
+            <!-- T04 Delivery Order/Tax Invoice -->
+            <div class="tab-content" data-tab-content="tiv-t04">
+              <div class="example-desc"><strong>T04</strong> ใบส่งของ/ใบกำกับภาษี — ต้องการ <code>due_date</code> และข้อมูล buyer ครบถ้วน</div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "T04",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "DO-2023-0001",
+    "document_date": "2023-12-11T00:00:00",
+    "create_date": "2023-12-11T00:00:00",
+    "due_date": "2023-12-31T00:00:00",
+    "project_code": "00000",
+    "po_no": "PO-P0000193",
+    "sale_order": "SO-S0000126"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "บริษัท ลูกค้า จำกัด",
+    "tax_id": "0105562000001",
+    "address": "456 ถนนพหลโยธิน แขวงสามเสนใน เขตพญาไท กรุงเทพฯ",
+    "post_code": "10400",
+    "branch_name": "สำนักงานใหญ่",
+    "branch_code": "00000",
+    "email_to": "buyer@example.com",
+    "country_code": "TH",
+    "buyer_type": "TXID"
+  },
+  "total_items": {
+    "line_total_amount": 3200.00,
+    "vat_basis_amount": 3200.00,
+    "percent_vat": 7.00,
+    "vat_amount": 224.00,
+    "total_payment": 3424.00
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "อุปกรณ์สำนักงาน ชุด A",
+      "product_id": "OFC-SET-001",
+      "quantity": 4.0,
+      "unit": "ชุด",
+      "unit_price": 800.00,
+      "discount": 0.00,
+      "percent_vat": 7.00,
+      "vat_amount": 224.00,
+      "net_line_exclude_vat": 3200.00,
+      "total_payment": 3424.00,
+      "wht_indicator": false
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== RCT GROUP ===== -->
+        <div class="doc-type-panel" data-panel="rct">
+          <div class="tab-container">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="rct-t01">T01 ใบรับ</button>
+              <button class="tab-btn" data-tab="rct-t03">T03 ใบเสร็จรับเงิน/ใบกำกับภาษี</button>
+            </div>
+
+            <!-- T01 Receipt -->
+            <div class="tab-content active" data-tab-content="rct-t01">
+              <div class="example-desc"><strong>T01</strong> ใบรับ — Receipt — ไม่ต้องการ <code>due_date</code> แต่ต้องการข้อมูล buyer ครบถ้วน</div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "T01",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "RC-2023-0001",
+    "document_date": "2023-12-11T00:00:00",
+    "create_date": "2023-12-11T00:00:00",
+    "project_code": "00000"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "นายสมชาย ใจดี",
+    "tax_id": "1234567890123",
+    "address": "456 ถนนสีลม แขวงสีลม เขตบางรัก กรุงเทพฯ",
+    "post_code": "10500",
+    "email_to": "somchai@example.com",
+    "country_code": "TH",
+    "buyer_type": "NIND"
+  },
+  "total_items": {
+    "line_total_amount": 1500.00,
+    "vat_basis_amount": 1500.00,
+    "percent_vat": 7.00,
+    "vat_amount": 105.00,
+    "total_payment": 1605.00
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "ค่าบริการรายเดือน",
+      "product_id": "SVC-MON-001",
+      "quantity": 1.0,
+      "unit": "เดือน",
+      "unit_price": 1500.00,
+      "discount": 0.00,
+      "percent_vat": 7.00,
+      "vat_amount": 105.00,
+      "net_line_exclude_vat": 1500.00,
+      "total_payment": 1605.00,
+      "wht_indicator": false
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+
+            <!-- T03 Receipt/Tax Invoice -->
+            <div class="tab-content" data-tab-content="rct-t03">
+              <div class="example-desc"><strong>T03</strong> ใบเสร็จรับเงิน/ใบกำกับภาษี — ไม่ต้องการ <code>due_date</code> แต่ต้องการข้อมูล buyer ครบถ้วน</div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "T03",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "SI220133497-4",
+    "document_date": "2023-12-11T00:00:00",
+    "create_date": "2023-12-11T00:00:00",
+    "project_code": "00000"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "บริษัท ตัวอย่าง จำกัด",
+    "tax_id": "0105562000001",
+    "address": "123 ถนนสุขุมวิท แขวงคลองเตย เขตวัฒนา กรุงเทพฯ",
+    "post_code": "10110",
+    "branch_name": "สำนักงานใหญ่",
+    "branch_code": "00000",
+    "email_to": "buyer@example.com",
+    "country_code": "TH",
+    "buyer_type": "TXID"
+  },
+  "total_items": {
+    "line_total_amount": 193.00,
+    "vat_basis_amount": 193.00,
+    "percent_vat": 7.00,
+    "vat_amount": 13.51,
+    "total_payment": 206.51
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "ปากกา Uni 2 mm.",
+      "product_id": "237080",
+      "quantity": 1.0,
+      "unit": "กระบอก",
+      "unit_price": 193.0,
+      "discount": 0.0,
+      "percent_vat": 7.00,
+      "vat_amount": 13.51,
+      "net_line_exclude_vat": 193.0,
+      "total_payment": 206.51,
+      "wht_indicator": false
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== DCN GROUP ===== -->
+        <div class="doc-type-panel" data-panel="dcn">
+          <div class="tab-container">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="dcn-80">80 ใบเพิ่มหนี้ (Debit Note)</button>
+              <button class="tab-btn" data-tab="dcn-81">81 ใบลดหนี้ (Credit Note)</button>
+            </div>
+
+            <!-- 80 Debit Note -->
+            <div class="tab-content active" data-tab-content="dcn-80">
+              <div class="example-desc"><strong>80</strong> ใบเพิ่มหนี้ — Debit Note — ต้องการ <code>purpose_code</code>, object <code>reference</code> และ <code>original_amount_before_vat</code></div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "80",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "DN-2023-0001",
+    "document_date": "2023-12-20T00:00:00",
+    "create_date": "2023-12-20T00:00:00",
+    "purpose_code": "CDNG04",
+    "project_code": "00000"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "บริษัท ตัวอย่าง จำกัด",
+    "tax_id": "0105562000001",
+    "address": "123 ถนนสุขุมวิท แขวงคลองเตย เขตวัฒนา กรุงเทพฯ",
+    "post_code": "10110",
+    "country_code": "TH",
+    "buyer_type": "TXID"
+  },
+  "total_items": {
+    "line_total_amount": 200.00,
+    "vat_basis_amount": 200.00,
+    "percent_vat": 7.00,
+    "vat_amount": 14.00,
+    "total_payment": 214.00,
+    "original_amount_before_vat": 100.00,
+    "correct_amount": "200.00",
+    "difference_amount": "100.00"
+  },
+  "reference": {
+    "reference_document_no": "SI220133497-4",
+    "document_type": "T03",
+    "document_date": "2023-12-11T00:00:00"
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "เพิ่มราคาค่าบริการ",
+      "product_id": "SRV-001",
+      "quantity": 1.0,
+      "unit": "รายการ",
+      "unit_price": 200.00,
+      "percent_vat": 7.00,
+      "vat_amount": 14.00,
+      "net_line_exclude_vat": 200.00,
+      "total_payment": 214.00
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+
+            <!-- 81 Credit Note -->
+            <div class="tab-content" data-tab-content="dcn-81">
+              <div class="example-desc"><strong>81</strong> ใบลดหนี้ — Credit Note — ต้องการ <code>purpose_code</code>, object <code>reference</code> และ <code>original_amount_before_vat</code></div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "81",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "CN-2023-0001",
+    "document_date": "2023-12-20T00:00:00",
+    "create_date": "2023-12-20T00:00:00",
+    "purpose_code": "CDNS01",
+    "project_code": "00000"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "บริษัท ตัวอย่าง จำกัด",
+    "tax_id": "0105562000001",
+    "address": "123 ถนนสุขุมวิท แขวงคลองเตย เขตวัฒนา กรุงเทพฯ",
+    "post_code": "10110",
+    "country_code": "TH",
+    "buyer_type": "TXID"
+  },
+  "total_items": {
+    "line_total_amount": 100.00,
+    "vat_basis_amount": 100.00,
+    "percent_vat": 7.00,
+    "vat_amount": 7.00,
+    "total_payment": 107.00,
+    "original_amount_before_vat": 193.00,
+    "correct_amount": "100.00",
+    "difference_amount": "93.00"
+  },
+  "reference": {
+    "reference_document_no": "SI220133497-4",
+    "document_type": "T03",
+    "document_date": "2023-12-11T00:00:00"
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "ลดราคาค่าบริการ",
+      "product_id": "SRV-001",
+      "quantity": 1.0,
+      "unit": "รายการ",
+      "unit_price": 100.0,
+      "percent_vat": 7.00,
+      "vat_amount": 7.00,
+      "net_line_exclude_vat": 100.0,
+      "total_payment": 107.00
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== OTH GROUP ===== -->
+        <div class="doc-type-panel" data-panel="oth">
+          <div class="tab-container">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="oth-t05">T05 ใบกำกับภาษีอย่างย่อ</button>
+              <button class="tab-btn" data-tab="oth-t07">T07 ใบแจ้งยกเลิก</button>
+            </div>
+
+            <!-- T05 Abbreviated Tax Invoice -->
+            <div class="tab-content active" data-tab-content="oth-t05">
+              <div class="example-desc"><strong>T05</strong> ใบกำกับภาษีอย่างย่อ — ต้องการ <code>abb_no</code>, <code>abb_date</code>, <code>pos_id</code> ใน header; buyer ไม่จำเป็นต้องระบุครบ</div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "T05",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "ABB-2023-0001",
+    "document_date": "2023-12-11T00:00:00",
+    "create_date": "2023-12-11T00:00:00",
+    "abb_no": "ABB-REF-0001",
+    "abb_date": "2023-12-11T00:00:00",
+    "pos_id": "POS-001",
+    "project_code": "00000"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "ลูกค้าทั่วไป",
+    "buyer_type": "OTH"
+  },
+  "total_items": {
+    "line_total_amount": 250.00,
+    "vat_basis_amount": 250.00,
+    "percent_vat": 7.00,
+    "vat_amount": 17.50,
+    "total_payment": 267.50
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "สินค้าปลีก",
+      "product_id": "RTL-001",
+      "quantity": 1.0,
+      "unit": "ชิ้น",
+      "unit_price": 250.00,
+      "discount": 0.00,
+      "percent_vat": 7.00,
+      "vat_amount": 17.50,
+      "net_line_exclude_vat": 250.00,
+      "total_payment": 267.50,
+      "wht_indicator": false
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+
+            <!-- T07 Cancellation Note -->
+            <div class="tab-content" data-tab-content="oth-t07">
+              <div class="example-desc"><strong>T07</strong> ใบแจ้งยกเลิก — ต้องการ object <code>cancellation</code> อ้างอิงเอกสารต้นฉบับที่ต้องการยกเลิก</div>
+              <div class="code-block-wrap">
+                <div class="code-block-header">
+                  <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                  <span class="code-block-lang">JSON</span>
+                  <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+                </div>
+                <pre class="code-block json">{
+  "file_type": "T07",
+  "branch_code": "00000",
+  "branch_name": "สำนักงานใหญ่",
+  "header": {
+    "invoice_number": "CAN-2023-0001",
+    "document_date": "2023-12-20T00:00:00",
+    "create_date": "2023-12-20T00:00:00",
+    "project_code": "00000"
+  },
+  "seller": {
+    "name_th": "บริษัท เจเนอรัล อิเลคทรอนิค คอมเมอร์ซ เซอร์วิสเซส จำกัด",
+    "name_en": "GENERAL ELECTRONIC COMMERCE SERVICES CO., LTD.",
+    "tax_id": "0105542083471",
+    "address_th": "989 ห้องบี1,บี2 ชั้น 16 อาคารสยามพิวรรธน์ทาวเวอร์ ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ",
+    "post_code": "10330",
+    "phone_number": "020000000"
+  },
+  "buyer": {
+    "name": "บริษัท ตัวอย่าง จำกัด",
+    "tax_id": "0105562000001",
+    "address": "123 ถนนสุขุมวิท แขวงคลองเตย เขตวัฒนา กรุงเทพฯ",
+    "post_code": "10110",
+    "country_code": "TH",
+    "buyer_type": "TXID"
+  },
+  "total_items": {
+    "line_total_amount": 193.00,
+    "vat_basis_amount": 193.00,
+    "percent_vat": 7.00,
+    "vat_amount": 13.51,
+    "total_payment": 206.51
+  },
+  "cancellation": {
+    "cancellation_document_no": "SI220133497-4",
+    "document_type": "T03",
+    "document_date": "2023-12-11T00:00:00",
+    "reason": "TIVC01"
+  },
+  "line_items": [
+    {
+      "item_number": 1,
+      "product_name": "ปากกา Uni 2 mm.",
+      "product_id": "237080",
+      "quantity": 1.0,
+      "unit": "กระบอก",
+      "unit_price": 193.0,
+      "percent_vat": 7.00,
+      "vat_amount": 13.51,
+      "net_line_exclude_vat": 193.0,
+      "total_payment": 206.51
+    }
+  ]
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESPONSE BODY -->
+    <div class="section" data-section="response-body" id="response-body">
+      <div class="section-header">
+        <div class="section-tag">Response</div>
+        <h2 class="section-title">Response Body</h2>
+        <p class="section-desc">รูปแบบ Response ที่ได้รับกลับจาก API</p>
+      </div>
+
+      <div class="param-table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr><th>No</th><th>Field Name</th><th>Type</th><th>Max Len</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-no">1</td>
+              <td><span class="field-name">timestamp</span></td>
+              <td><span class="data-type type-datetime">DateTime</span></td>
+              <td class="max-len">—</td>
+              <td>เวลาที่ได้รับ response</td>
+              <td><span class="example-val">2026-04-09T09:24:03.649702072</span></td>
+            </tr>
+            <tr>
+              <td class="field-no">2</td>
+              <td><span class="field-name">status_code</span></td>
+              <td><span class="data-type type-string">String</span></td>
+              <td class="max-len">10</td>
+              <td>รหัสสถานะ: <code>201</code>=สำเร็จ, <code>400</code>=Bad Request, <code>409</code>=Conflict, <code>500</code>=Server Error</td>
+              <td><span class="example-val">201</span></td>
+            </tr>
+            <tr>
+              <td class="field-no">3</td>
+              <td><span class="field-name">message</span></td>
+              <td><span class="data-type type-string">String</span></td>
+              <td class="max-len">—</td>
+              <td>รายละเอียด response หรือ error message</td>
+              <td><span class="example-val">Document created successfully</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-container mt-24">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="res-success">201 Success</button>
+          <button class="tab-btn" data-tab="res-error">400 Error</button>
+          <button class="tab-btn" data-tab="res-conflict">409 Conflict</button>
+        </div>
+        <div class="tab-content active" data-tab-content="res-success">
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="code-block-lang">JSON — 201 Created</span>
+              <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre class="code-block json">{
+  "timestamp": "2026-04-09T09:24:03.649702072",
+  "status_code": "201",
+  "message": "Document created successfully"
+}</pre>
+          </div>
+        </div>
+        <div class="tab-content" data-tab-content="res-error">
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="code-block-lang">JSON — 400 Bad Request</span>
+              <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre class="code-block json">{
+  "timestamp": "2026-04-09T09:24:03.649702072",
+  "status_code": "400",
+  "message": "Optional[ErrorLineDetail [errorMessage=Require field is missing: invoice_number]]"
+}</pre>
+          </div>
+        </div>
+        <div class="tab-content" data-tab-content="res-conflict">
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-block-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="code-block-lang">JSON — 409 Conflict</span>
+              <button class="copy-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+            </div>
+            <pre class="code-block json">{
+  "timestamp": "2026-04-09T09:24:03.649702072",
+  "status_code": "409",
+  "message": "Optional[ErrorLineDetail [errorMessage=Document was already created or updated.]]"
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTTP STATUS CODES -->
+    <div class="section" data-section="status-codes" id="status-codes">
+      <div class="section-header">
+        <div class="section-tag">HTTP Codes</div>
+        <h2 class="section-title">HTTP Response Codes</h2>
+      </div>
+      <div class="status-table-wrap">
+        <table class="status-table">
+          <thead>
+            <tr><th>Code</th><th>Message</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr class="s-2xx">
+              <td><span class="status-code"><span class="status-dot"></span>201</span></td>
+              <td>Created</td>
+              <td>ส่งรายการใหม่สำเร็จ (Success)</td>
+            </tr>
+            <tr class="s-4xx">
+              <td><span class="status-code"><span class="status-dot"></span>400</span></td>
+              <td>Bad Request</td>
+              <td>Request parameter ไม่ถูกต้องหรือ Require field เป็นค่าว่าง</td>
+            </tr>
+            <tr class="s-4xx">
+              <td><span class="status-code"><span class="status-dot"></span>401</span></td>
+              <td>Unauthorized</td>
+              <td>API key ไม่ถูกต้อง</td>
+            </tr>
+            <tr class="s-4xx">
+              <td><span class="status-code"><span class="status-dot"></span>404</span></td>
+              <td>Not Found</td>
+              <td>Resource path ที่เรียกไม่ถูกต้อง</td>
+            </tr>
+            <tr class="s-4xx">
+              <td><span class="status-code"><span class="status-dot"></span>409</span></td>
+              <td>Conflict</td>
+              <td>Document is duplicated (เอกสารซ้ำ)</td>
+            </tr>
+            <tr class="s-5xx">
+              <td><span class="status-code"><span class="status-dot"></span>500</span></td>
+              <td>Internal Server Error</td>
+              <td>เกิดข้อผิดพลาดในการทำงานฝั่ง Server (System error)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DOCUMENT TYPES -->
+    <div class="section" data-section="doc-types" id="doc-types">
+      <div class="section-header">
+        <div class="section-tag">Reference</div>
+        <h2 class="section-title">Document Types</h2>
+        <p class="section-desc">รหัสประเภทเอกสารที่รองรับใน field <code>file_type</code></p>
+      </div>
+      <div class="doc-type-grid">
+        <div class="doc-type-card"><div class="doc-type-code">80</div><div class="doc-type-info"><h4>ใบเพิ่มหนี้</h4><p>Debit Note</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">81</div><div class="doc-type-info"><h4>ใบลดหนี้</h4><p>Credit Note</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">380</div><div class="doc-type-info"><h4>ใบแจ้งหนี้</h4><p>Invoice</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">388</div><div class="doc-type-info"><h4>ใบกำกับภาษี</h4><p>Tax Invoice</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">T01</div><div class="doc-type-info"><h4>ใบรับ</h4><p>Receipt</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">T02</div><div class="doc-type-info"><h4>ใบแจ้งหนี้/ใบกำกับภาษี</h4><p>Invoice / Tax Invoice</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">T03</div><div class="doc-type-info"><h4>ใบเสร็จรับเงิน/ใบกำกับภาษี</h4><p>Receipt / Tax Invoice</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">T04</div><div class="doc-type-info"><h4>ใบส่งของ/ใบกำกับภาษี</h4><p>Delivery Order / Tax Invoice</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">T05</div><div class="doc-type-info"><h4>ใบกำกับภาษีอย่างย่อ</h4><p>Abbreviated Tax Invoice</p></div></div>
+        <div class="doc-type-card"><div class="doc-type-code">T07</div><div class="doc-type-info"><h4>ใบแจ้งยกเลิก</h4><p>Cancellation Note</p></div></div>
+      </div>
+    </div>
+
+    <!-- PURPOSE CODES -->
+    <div class="section" data-section="purpose-codes" id="purpose-codes">
+      <div class="section-header">
+        <div class="section-tag">Reference</div>
+        <h2 class="section-title">Purpose Codes</h2>
+        <p class="section-desc">รหัสสาเหตุสำหรับ field <code>header.purpose_code</code> ใช้กับเอกสาร DCN (Debit/Credit Note) เท่านั้น</p>
+      </div>
+
+      <div class="purpose-group">
+        <div class="purpose-group-title">รหัสสาเหตุของการออกใบลดหนี้ (กรณีขายสินค้า)</div>
+        <div class="param-table-wrap">
+          <table class="param-table">
+            <thead><tr><th>รหัสสาเหตุ</th><th>คำอธิบาย</th></tr></thead>
+            <tbody>
+              <tr><td><span class="field-name">CDNG01</span></td><td>ลดราคาสินค้าที่ขาย (สินค้าผิดข้อกำหนดที่ตกลงกัน)</td></tr>
+              <tr><td><span class="field-name">CDNG02</span></td><td>สินค้าชำรุดเสียหาย</td></tr>
+              <tr><td><span class="field-name">CDNG03</span></td><td>สินค้าขาดจำนวนตามที่ตกลงซื้อขาย</td></tr>
+              <tr><td><span class="field-name">CDNG04</span></td><td>คำนวณราคาสินค้าผิดพลาดสูงกว่าที่เป็นจริง</td></tr>
+              <tr><td><span class="field-name">CDNG05</span></td><td>รับคืนสินค้า (ไม่ตรงตามคำพรรณนา)</td></tr>
+              <tr><td><span class="field-name">CDNG99</span></td><td>เหตุอื่น (ระบุสาเหตุ)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="purpose-group">
+        <div class="purpose-group-title">รหัสสาเหตุของการออกใบลดหนี้ (กรณีบริการ)</div>
+        <div class="param-table-wrap">
+          <table class="param-table">
+            <thead><tr><th>รหัสสาเหตุ</th><th>คำอธิบาย</th></tr></thead>
+            <tbody>
+              <tr><td><span class="field-name">CDNS01</span></td><td>ลดราคาค่าบริการ (บริการผิดข้อกำหนดที่ตกลงกัน)</td></tr>
+              <tr><td><span class="field-name">CDNS02</span></td><td>ค่าบริการขาดจำนวน</td></tr>
+              <tr><td><span class="field-name">CDNS03</span></td><td>คำนวณราคาค่าบริการผิดพลาดสูงกว่าที่เป็นจริง</td></tr>
+              <tr><td><span class="field-name">CDNS04</span></td><td>บอกเลิกสัญญาบริการ</td></tr>
+              <tr><td><span class="field-name">CDNS99</span></td><td>เหตุอื่น (ระบุสาเหตุ)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="purpose-group">
+        <div class="purpose-group-title">สาเหตุยกเลิกและออกใบกำกับภาษีฉบับใหม่แทนฉบับเดิม</div>
+        <div class="param-table-wrap">
+          <table class="param-table">
+            <thead><tr><th>รหัสสาเหตุ</th><th>คำอธิบาย</th></tr></thead>
+            <tbody>
+              <tr><td><span class="field-name">TIVC01</span></td><td>ชื่อผิด</td></tr>
+              <tr><td><span class="field-name">TIVC02</span></td><td>ที่อยู่ผิด</td></tr>
+              <tr><td><span class="field-name">TIVC99</span></td><td>เหตุอื่น (ระบุสาเหตุ)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="purpose-group">
+        <div class="purpose-group-title">ยกเลิกและออกใบเสร็จรับเงินฉบับใหม่แทนฉบับเดิม</div>
+        <div class="param-table-wrap">
+          <table class="param-table">
+            <thead><tr><th>รหัสสาเหตุ</th><th>คำอธิบาย</th></tr></thead>
+            <tbody>
+              <tr><td><span class="field-name">RCTC01</span></td><td>ชื่อผิด</td></tr>
+              <tr><td><span class="field-name">RCTC02</span></td><td>ที่อยู่ผิด</td></tr>
+              <tr><td><span class="field-name">RCTC03</span></td><td>รับคืนสินค้า/ยกเลิกบริการ ทั้งจำนวน (ระบุจำนวนเงิน) บาท</td></tr>
+              <tr><td><span class="field-name">RCTC04</span></td><td>รับคืนสินค้า/ยกเลิกบริการ บางส่วนจำนวน (ระบุจำนวนเงิน) บาท</td></tr>
+              <tr><td><span class="field-name">RCTC99</span></td><td>เหตุอื่น (ระบุสาเหตุ)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="background:#A7D1E7;color:var(--primary);text-align:center;padding:24px;font-size:13px;opacity:0.85;">
+      © 2026 General Electronic Commerce Services Co., Ltd. (GEC) — GEC eTax API Documentation v1.0
+    </div>
+
+  </main>
+</div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
