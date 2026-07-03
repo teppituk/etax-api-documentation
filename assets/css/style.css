@@ -1028,8 +1028,148 @@ code {
 .text-muted   { color: var(--text-muted); }
 
 /* ======= RESPONSIVE ======= */
+/* ======= HAMBURGER BUTTON ======= */
+.sidebar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+.sidebar-toggle:hover { background: var(--primary-light); }
+.sidebar-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.sidebar-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.sidebar-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.sidebar-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ======= SIDEBAR BACKDROP ======= */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 900;
+  backdrop-filter: blur(2px);
+}
+.sidebar-backdrop.show { display: block; }
+
+/* ======= RESPONSIVE — TABLET (iPad ≤ 1024px) ======= */
+@media (max-width: 1024px) {
+  .navbar-link-desktop { display: none; }
+
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .section, .section.section-hero {
+    padding: 36px 32px;
+  }
+
+  .info-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ======= RESPONSIVE — MOBILE (iPhone / small screens ≤ 768px) ======= */
 @media (max-width: 768px) {
-  .sidebar { display: none; }
-  .section, .section-hero { padding: 32px 20px; }
+  :root { --navbar-height: 54px; }
+
+  /* Navbar */
+  .navbar { padding: 0 16px; }
+  .navbar-logo-img { height: 32px; }
+  .navbar-title { display: none; }
+  .navbar-divider { display: none; }
+  .sidebar-toggle { display: flex; }
+  .version-badge { font-size: 10.5px; padding: 2px 8px; }
+
+  /* Sidebar — slides in as overlay */
+  .sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    height: calc(100vh - var(--navbar-height));
+    width: 260px;
+    min-width: 260px;
+    z-index: 950;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Layout — full width */
+  .layout { display: block; }
+  .main { width: 100%; }
+
+  /* Hero */
+  .section.section-hero {
+    padding: 36px 20px 28px;
+  }
   .hero-title { font-size: 22px; }
+  .hero-desc { font-size: 13.5px; }
+  .hero-meta { gap: 14px; flex-direction: column; }
+  .hero-meta-item { font-size: 12px; }
+  .hero-badge { font-size: 11px; }
+
+  /* Sections */
+  .section { padding: 28px 16px; }
+
+  /* Info cards — stack */
+  .info-cards { grid-template-columns: 1fr; }
+
+  /* Tables — ensure scroll */
+  .param-table-wrap,
+  .status-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Code blocks */
+  .code-block { font-size: 11.5px; }
+  .code-block-wrap { margin: 0 -4px; }
+
+  /* Tabs — horizontal scroll */
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .tabs::-webkit-scrollbar { height: 0; }
+  .tab-btn { white-space: nowrap; flex-shrink: 0; }
+
+  /* Cat tabs */
+  .cat-tabs { gap: 6px; }
+  .cat-btn { font-size: 12px; padding: 6px 12px; }
+
+  /* Example desc */
+  .example-desc { font-size: 12px; }
+
+  /* Section header */
+  .section-title { font-size: 18px; }
+  .section-desc { font-size: 13px; }
+
+  /* Back to top */
+  .back-to-top { bottom: 16px; right: 16px; width: 38px; height: 38px; }
+
+  /* Note cards */
+  .note { padding: 12px 14px; font-size: 13px; }
+}
+
+/* ======= RESPONSIVE — SMALL MOBILE (iPhone SE ≤ 390px) ======= */
+@media (max-width: 390px) {
+  .section.section-hero { padding: 28px 14px 22px; }
+  .hero-title { font-size: 19px; }
+  .section { padding: 22px 12px; }
+  .code-block { font-size: 11px; }
+  .cat-btn { font-size: 11px; padding: 5px 10px; }
 }
